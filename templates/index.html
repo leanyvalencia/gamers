@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Segundo Nivel | Reservar Puesto</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom Premium Stylesheet -->
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container my-5 col-lg-6 col-xl-5">
+    <div class="glass-panel shadow-lg">
+        <!-- Logo and Header -->
+        <div class="logo-container">
+            <i class="fa-solid fa-gamepad logo-icon"></i>
+            <h1 class="m-0 font-gamer neon-text-cyan fs-3 text-center">EL SEGUNDO NIVEL</h1>
+        </div>
+        
+        <p class="text-center text-muted mb-4 small">
+            Registra tus datos y agenda tu puesto para jugar. ¡Elige tu consola y tu tiempo de juego!
+        </p>
+
+        <!-- Booking/Registration Form -->
+        <form method="POST" action="/" class="mt-2">
+            <!-- Nombre -->
+            <div class="form-group mb-3">
+                <label class="form-label text-muted small mb-2">
+                    <i class="fa-solid fa-user me-2 text-cyan"></i>Nombre Completo
+                </label>
+                <input type="text"
+                       name="nombre"
+                       class="form-control custom-input"
+                       placeholder="Ingresa tu nombre completo"
+                       required
+                       autocomplete="off">
+            </div>
+
+            <!-- Email -->
+            <div class="form-group mb-3">
+                <label class="form-label text-muted small mb-2">
+                    <i class="fa-solid fa-envelope me-2 text-cyan"></i>Correo Electrónico
+                </label>
+                <input type="email"
+                       name="email"
+                       class="form-control custom-input"
+                       placeholder="ejemplo@correo.com"
+                       required
+                       autocomplete="off">
+            </div>
+
+            <!-- Consola -->
+            <div class="form-group mb-3">
+                <label class="form-label text-muted small mb-2">
+                    <i class="fa-solid fa-gamepad me-2 text-magenta"></i>Selecciona Consola
+                </label>
+                <select name="consola_id" class="form-select custom-input" required style="cursor: pointer;">
+                    <option value="" disabled selected hidden>Elige tu plataforma de juego...</option>
+                    {% for c in consolas %}
+                        <option value="{{ c.id }}">
+                            {% if 'xbox' in c.nombre.lower() %}🎮 {% endif %}
+                            {% if 'playstation' in c.nombre.lower() %}🕹️ {% endif %}
+                            {{ c.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Horario & Duracion in Row -->
+            <div class="row g-3 mb-4">
+                <!-- Horario de Inicio -->
+                <div class="col-6">
+                    <div class="form-group m-0">
+                        <label class="form-label text-muted small mb-2">
+                            <i class="fa-regular fa-clock me-2 text-magenta"></i>Hora de Inicio
+                        </label>
+                        <select name="horario" class="form-select custom-input" required style="cursor: pointer;">
+                            <option value="" disabled selected hidden>Hora...</option>
+                            {% for h in horarios %}
+                                <option value="{{ h }}">{{ h }} hs</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Duración -->
+                <div class="col-6">
+                    <div class="form-group m-0">
+                        <label class="form-label text-muted small mb-2">
+                            <i class="fa-solid fa-hourglass-half me-2 text-magenta"></i>Tiempo de Juego
+                        </label>
+                        <select name="duracion" class="form-select custom-input" required style="cursor: pointer;">
+                            <option value="" disabled selected hidden>Duración...</option>
+                            {% for d in duraciones %}
+                                <option value="{{ d }}">{{ d }} {% if d == 1 %}hora{% else %}horas{% endif %}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-neon-cyan w-100 py-3">
+                <i class="fa-solid fa-circle-check me-2"></i> RESERVAR PUESTO
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
